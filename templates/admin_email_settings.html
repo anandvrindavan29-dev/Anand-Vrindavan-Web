@@ -1,0 +1,211 @@
+{% extends "admin_base.html" %}
+{% block title %}Email Settings{% endblock %}
+{% block content %}
+<div class="mb-8">
+  <h1 class="font-serif text-2xl font-semibold" style="color:#1A1410;font-family:'Cormorant Garamond',serif;">Email Settings</h1>
+  <p class="text-sm font-light mt-1" style="color:#7A6A5A;">Configure Gmail notifications for new bookings and newsletter subscribers.</p>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+  <div class="mb-5 px-5 py-3.5 rounded-sm text-sm flex items-center gap-3"
+       style="background:{% if category=='success' %}#E8F5E9;color:#2E7D32;border:1px solid rgba(46,125,50,0.2);{% else %}#FDF0E8;color:#B8400A;border:1px solid rgba(232,86,10,0.2);{% endif %}">
+    <span>{% if category=='success' %}✓{% else %}✕{% endif %}</span>
+    {{message}}
+  </div>
+  {% endfor %}
+{% endwith %}
+
+<!-- How it works -->
+<div class="rounded-sm border p-6 mb-7" style="background:#FBF6E8;border-color:rgba(196,154,42,0.25);">
+  <div class="flex items-start gap-3">
+    <span class="text-xl flex-shrink-0 mt-0.5">💡</span>
+    <div>
+      <div class="font-medium text-sm mb-2" style="color:#1A1410;">How Gmail Notifications Work</div>
+      <ol class="text-xs space-y-1.5 font-light" style="color:#3D3028;">
+        <li><strong>1.</strong> Go to your Google Account → Security → <strong>2-Step Verification</strong> (must be ON)</li>
+        <li><strong>2.</strong> Then go to → <strong>App Passwords</strong> → Select app: Mail → Generate</li>
+        <li><strong>3.</strong> Google gives you a <strong>16-character password</strong> — paste it below</li>
+        <li><strong>4.</strong> Use your regular Gmail address as Sender Email</li>
+        <li><strong>5.</strong> Enter Anand's email as Receiver — where alerts should be sent</li>
+      </ol>
+      <a href="https://myaccount.google.com/apppasswords" target="_blank"
+         class="inline-flex items-center gap-1.5 mt-3 text-xs font-medium"
+         style="color:#E8560A;">
+        Open Google App Passwords →
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Form -->
+<div class="rounded-sm border overflow-hidden" style="background:white;border-color:rgba(196,154,42,0.12);">
+  <div class="px-7 py-5 border-b" style="border-color:rgba(196,154,42,0.1);">
+    <h2 class="font-serif text-lg font-semibold" style="color:#1A1410;font-family:'Cormorant Garamond',serif;">Gmail Configuration</h2>
+  </div>
+  <form method="POST" class="p-7">
+    <input type="hidden" name="action" value="save"/>
+
+    <div class="grid grid-cols-2 gap-5 mb-5">
+      <div>
+        <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5 font-medium" style="color:#7A6A5A;">
+          Sender Gmail Address
+          <span class="ml-1 normal-case text-[0.65rem]" style="color:#C49A2A;">Your Gmail</span>
+        </label>
+        <input type="email" name="sender_email"
+               value="{{settings['sender_email'] or ''}}"
+               placeholder="yourname@gmail.com"
+               class="w-full border rounded-sm px-3 py-2.5 text-sm outline-none transition-all"
+               style="border-color:rgba(196,154,42,0.25);"
+               onfocus="this.style.borderColor='#E8560A';this.style.boxShadow='0 0 0 3px rgba(232,86,10,0.08)'"
+               onblur="this.style.borderColor='rgba(196,154,42,0.25)';this.style.boxShadow='none'"/>
+        <p class="text-[0.65rem] mt-1 font-light" style="color:#7A6A5A;">The Gmail account used to send the notifications</p>
+      </div>
+      <div>
+        <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5 font-medium" style="color:#7A6A5A;">
+          Gmail App Password
+          <span class="ml-1 normal-case text-[0.65rem]" style="color:#C49A2A;">16 characters, no spaces</span>
+        </label>
+        <div class="relative">
+          <input type="password" name="app_password" id="appPw"
+                 value="{{settings['app_password'] or ''}}"
+                 placeholder="xxxx xxxx xxxx xxxx"
+                 class="w-full border rounded-sm px-3 py-2.5 text-sm outline-none transition-all pr-10"
+                 style="border-color:rgba(196,154,42,0.25);"
+                 onfocus="this.style.borderColor='#E8560A';this.style.boxShadow='0 0 0 3px rgba(232,86,10,0.08)'"
+                 onblur="this.style.borderColor='rgba(196,154,42,0.25)';this.style.boxShadow='none'"/>
+          <button type="button" onclick="togglePw()"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-xs"
+                  style="color:#7A6A5A;">👁</button>
+        </div>
+        <p class="text-[0.65rem] mt-1 font-light" style="color:#7A6A5A;">Not your Gmail login password — the 16-char App Password from Google</p>
+      </div>
+    </div>
+
+    <div class="mb-6">
+      <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5 font-medium" style="color:#7A6A5A;">
+        Receiver Email — Anand's Inbox
+        <span class="ml-1 normal-case text-[0.65rem]" style="color:#C49A2A;">Where alerts will arrive</span>
+      </label>
+      <input type="email" name="receiver_email"
+             value="{{settings['receiver_email'] or ''}}"
+             placeholder="anand@example.com"
+             class="w-full border rounded-sm px-3 py-2.5 text-sm outline-none transition-all max-w-sm"
+             style="border-color:rgba(196,154,42,0.25);"
+             onfocus="this.style.borderColor='#E8560A';this.style.boxShadow='0 0 0 3px rgba(232,86,10,0.08)'"
+             onblur="this.style.borderColor='rgba(196,154,42,0.25)';this.style.boxShadow='none'"/>
+      <p class="text-[0.65rem] mt-1 font-light" style="color:#7A6A5A;">Can be any email — Gmail, Outlook, Yahoo, etc.</p>
+    </div>
+
+    <!-- Toggle switches -->
+    <div class="mb-7 p-5 rounded-sm" style="background:#FAF7F2;border:1px solid rgba(196,154,42,0.1);">
+      <div class="text-[0.7rem] uppercase tracking-wider mb-4 font-medium" style="color:#7A6A5A;">Notify Me When</div>
+      <div class="flex flex-col gap-4">
+        <label class="flex items-center justify-between cursor-pointer group">
+          <div>
+            <div class="text-sm font-medium" style="color:#1A1410;">Someone books a session</div>
+            <div class="text-xs font-light mt-0.5" style="color:#7A6A5A;">Get an email whenever the contact form is submitted</div>
+          </div>
+          <div class="relative flex-shrink-0 ml-4">
+            <input type="checkbox" name="notify_bookings" id="notifyBookings" class="sr-only"
+                   {% if settings['notify_bookings'] %}checked{% endif %}/>
+            <div class="toggle-track w-11 h-6 rounded-full transition-colors duration-200 cursor-pointer"
+                 style="background:{% if settings['notify_bookings'] %}#E8560A{% else %}rgba(196,154,42,0.3){% endif %};"
+                 onclick="document.getElementById('notifyBookings').click();this.style.background=document.getElementById('notifyBookings').checked?'#E8560A':'rgba(196,154,42,0.3)'">
+              <div class="toggle-thumb absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform duration-200"
+                   style="transform:{% if settings['notify_bookings'] %}translateX(20px){% else %}translateX(4px){% endif %};"></div>
+            </div>
+          </div>
+        </label>
+        <label class="flex items-center justify-between cursor-pointer group">
+          <div>
+            <div class="text-sm font-medium" style="color:#1A1410;">Someone subscribes to newsletter</div>
+            <div class="text-xs font-light mt-0.5" style="color:#7A6A5A;">Get an email whenever someone enters their email in the newsletter box</div>
+          </div>
+          <div class="relative flex-shrink-0 ml-4">
+            <input type="checkbox" name="notify_newsletter" id="notifyNewsletter" class="sr-only"
+                   {% if settings['notify_newsletter'] %}checked{% endif %}/>
+            <div class="toggle-track w-11 h-6 rounded-full transition-colors duration-200 cursor-pointer"
+                 style="background:{% if settings['notify_newsletter'] %}#E8560A{% else %}rgba(196,154,42,0.3){% endif %};"
+                 onclick="document.getElementById('notifyNewsletter').click();this.style.background=document.getElementById('notifyNewsletter').checked?'#E8560A':'rgba(196,154,42,0.3)'">
+              <div class="toggle-thumb absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform duration-200"
+                   style="transform:{% if settings['notify_newsletter'] %}translateX(20px){% else %}translateX(4px){% endif %};"></div>
+            </div>
+          </div>
+        </label>
+        <label class="flex items-center justify-between cursor-pointer group">
+          <div>
+            <div class="text-sm font-medium" style="color:#1A1410;">Event announcements can be sent to subscribers</div>
+            <div class="text-xs font-light mt-0.5" style="color:#7A6A5A;">When ticked on Events page — sends a broadcast email to all subscribers</div>
+          </div>
+          <div class="relative flex-shrink-0 ml-4">
+            <input type="checkbox" name="notify_events" id="notifyEvents" class="sr-only"
+                   {% if settings['notify_events'] %}checked{% endif %}/>
+            <div class="toggle-track w-11 h-6 rounded-full transition-colors duration-200 cursor-pointer"
+                 style="background:{% if settings['notify_events'] %}#E8560A{% else %}rgba(196,154,42,0.3){% endif %};"
+                 onclick="document.getElementById('notifyEvents').click();this.style.background=document.getElementById('notifyEvents').checked?'#E8560A':'rgba(196,154,42,0.3)'">
+              <div class="toggle-thumb absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform duration-200"
+                   style="transform:{% if settings['notify_events'] %}translateX(20px){% else %}translateX(4px){% endif %};"></div>
+            </div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button type="submit"
+              class="px-7 py-3 text-xs uppercase tracking-widest font-medium text-white rounded-sm transition-colors"
+              style="background:#E8560A;"
+              onmouseover="this.style.background='#1A1410'" onmouseout="this.style.background='#E8560A'">
+        Save Settings
+      </button>
+
+      <!-- Test Email button -->
+      <form method="POST" class="inline">
+        <input type="hidden" name="action" value="test"/>
+        <button type="submit"
+                class="px-7 py-3 text-xs uppercase tracking-widest font-light border rounded-sm transition-all"
+                style="border-color:rgba(196,154,42,0.3);color:#3D3028;"
+                onmouseover="this.style.borderColor='#E8560A';this.style.color='#E8560A';"
+                onmouseout="this.style.borderColor='rgba(196,154,42,0.3)';this.style.color='#3D3028';">
+          Send Test Email
+        </button>
+      </form>
+
+      <span class="text-xs font-light" style="color:#7A6A5A;">
+        {% if settings['sender_email'] and settings['receiver_email'] %}
+          ✅ Email configured — notifications active
+        {% else %}
+          ⚠️ Not configured yet
+        {% endif %}
+      </span>
+    </div>
+  </form>
+</div>
+
+<!-- Status preview -->
+<div class="mt-6 rounded-sm border p-5" style="background:white;border-color:rgba(196,154,42,0.12);">
+  <div class="text-[0.7rem] uppercase tracking-wider mb-3 font-medium" style="color:#7A6A5A;">Current Configuration</div>
+  <div class="grid grid-cols-3 gap-4 text-sm">
+    <div>
+      <div class="text-[0.65rem] uppercase tracking-wide mb-1" style="color:#7A6A5A;">Sender</div>
+      <div style="color:#1A1410;">{{settings['sender_email'] or '—'}}</div>
+    </div>
+    <div>
+      <div class="text-[0.65rem] uppercase tracking-wide mb-1" style="color:#7A6A5A;">Receiver</div>
+      <div style="color:#1A1410;">{{settings['receiver_email'] or '—'}}</div>
+    </div>
+    <div>
+      <div class="text-[0.65rem] uppercase tracking-wide mb-1" style="color:#7A6A5A;">Last Updated</div>
+      <div style="color:#1A1410;">{{settings['updated_at'][:16] if settings['updated_at'] else '—'}}</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function togglePw() {
+  const f = document.getElementById('appPw');
+  f.type = f.type === 'password' ? 'text' : 'password';
+}
+</script>
+{% endblock %}

@@ -1,0 +1,151 @@
+{% extends "admin_base.html" %}
+{% block title %}Reviews{% endblock %}
+{% block content %}
+<div class="mb-8 flex items-center justify-between">
+  <div>
+    <h1 class="font-serif text-2xl font-semibold" style="color:#1A1410;font-family:'Cormorant Garamond',serif;">Reviews & Testimonials</h1>
+    <p class="text-sm font-light mt-1" style="color:#7A6A5A;">Manage what appears in the Reviews section on the website</p>
+  </div>
+  <div class="flex gap-3 text-xs">
+    <span class="px-3 py-1.5 rounded-sm" style="background:#E8F5E9;color:#2E7D32;">{{testimonials|length}} Approved</span>
+    {% if pending %}
+    <span class="px-3 py-1.5 rounded-sm font-medium" style="background:#FDF0E8;color:#B8400A;">{{pending|length}} Pending</span>
+    {% endif %}
+  </div>
+</div>
+
+<!-- PENDING REVIEWS -->
+{% if pending %}
+<div class="rounded-sm border overflow-hidden mb-8" style="border-color:rgba(232,86,10,0.3);">
+  <div class="px-6 py-4 flex items-center gap-3" style="background:#FDF0E8;border-bottom:1px solid rgba(232,86,10,0.15);">
+    <span style="color:#E8560A;">🔔</span>
+    <span class="text-sm font-medium" style="color:#B8400A;">{{pending|length}} Review{% if pending|length > 1 %}s{% endif %} Awaiting Your Approval</span>
+    <span class="text-xs font-light ml-2" style="color:#7A6A5A;">Approve to show on website · Reject to delete permanently</span>
+  </div>
+  {% for p in pending %}
+  <div class="p-6 flex items-start justify-between gap-6" style="border-top:1px solid rgba(232,86,10,0.08);background:white;">
+    <div class="flex-1">
+      <div class="flex items-center gap-3 mb-3 flex-wrap">
+        <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-semibold"
+             style="background:#FDF0E8;color:#E8560A;font-family:'Cormorant Garamond',serif;flex-shrink:0;">{{p['initials']}}</div>
+        <div>
+          <div class="font-medium text-sm" style="color:#1A1410;">{{p['name']}}</div>
+          <div class="text-xs font-light" style="color:#7A6A5A;">{{p['role'] or 'No role given'}} &nbsp;·&nbsp; {{p['created_at'][:10]}}</div>
+        </div>
+        <div class="flex gap-0.5">
+          {% for i in range(5) %}<svg width="12" height="12" viewBox="0 0 24 24" fill="{% if i < (p['rating'] or 5) %}#C49A2A{% else %}none{% endif %}" stroke="#C49A2A" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>{% endfor %}
+        </div>
+      </div>
+      <p class="font-serif text-sm italic leading-relaxed" style="color:#3D3028;">"{{p['content']}}"</p>
+    </div>
+    <div class="flex gap-2 flex-shrink-0 mt-1">
+      <form method="POST" style="display:inline;">
+        <input type="hidden" name="action" value="approve"/>
+        <input type="hidden" name="testimonial_id" value="{{p['id']}}"/>
+        <button type="submit" class="px-4 py-2 text-xs font-medium text-white rounded-sm"
+                style="background:#2E7D32;" onmouseover="this.style.background='#1B5E20'" onmouseout="this.style.background='#2E7D32'">✓ Approve</button>
+      </form>
+      <form method="POST" style="display:inline;">
+        <input type="hidden" name="action" value="reject"/>
+        <input type="hidden" name="testimonial_id" value="{{p['id']}}"/>
+        <button type="submit" class="px-4 py-2 text-xs border rounded-sm"
+                style="border-color:rgba(232,86,10,0.35);color:#B8400A;"
+                onclick="return confirm('Permanently delete this review?')"
+                onmouseover="this.style.background='#FDF0E8'" onmouseout="this.style.background='transparent'">✕ Reject</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- ADD MANUALLY -->
+<div class="rounded-sm border p-7 mb-8" style="background:white;border-color:rgba(196,154,42,0.12);">
+  <h2 class="font-serif text-lg font-semibold mb-1" style="color:#1A1410;font-family:'Cormorant Garamond',serif;">Add Review Manually</h2>
+  <p class="text-xs font-light mb-5" style="color:#7A6A5A;">Add a testimonial directly — goes live on website immediately, no approval needed.</p>
+  <form method="POST">
+    <input type="hidden" name="action" value="add"/>
+    <div class="grid grid-cols-2 gap-4 mb-4">
+      <div>
+        <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5" style="color:#7A6A5A;">Full Name *</label>
+        <input type="text" name="name" required placeholder="e.g. Rajesh Kumar"
+               class="w-full border rounded-sm px-3 py-2.5 text-sm outline-none" style="border-color:rgba(196,154,42,0.25);"
+               onfocus="this.style.borderColor='#E8560A'" onblur="this.style.borderColor='rgba(196,154,42,0.25)'"/>
+      </div>
+      <div>
+        <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5" style="color:#7A6A5A;">Role / Organisation</label>
+        <input type="text" name="role" placeholder="e.g. HR Manager, Bangalore"
+               class="w-full border rounded-sm px-3 py-2.5 text-sm outline-none" style="border-color:rgba(196,154,42,0.25);"
+               onfocus="this.style.borderColor='#E8560A'" onblur="this.style.borderColor='rgba(196,154,42,0.25)'"/>
+      </div>
+    </div>
+    <div class="mb-4">
+      <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5" style="color:#7A6A5A;">Rating</label>
+      <select name="rating" class="border rounded-sm px-3 py-2.5 text-sm outline-none" style="border-color:rgba(196,154,42,0.25);">
+        <option value="5">⭐⭐⭐⭐⭐  5 Stars</option>
+        <option value="4">⭐⭐⭐⭐  4 Stars</option>
+        <option value="3">⭐⭐⭐  3 Stars</option>
+      </select>
+    </div>
+    <div class="mb-5">
+      <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5" style="color:#7A6A5A;">Review / Testimonial *</label>
+      <textarea name="content" rows="3" required placeholder="What they said..."
+                class="w-full border rounded-sm px-3 py-2.5 text-sm outline-none resize-y" style="border-color:rgba(196,154,42,0.25);"
+                onfocus="this.style.borderColor='#E8560A'" onblur="this.style.borderColor='rgba(196,154,42,0.25)'"></textarea>
+    </div>
+    <div class="flex justify-end">
+      <button type="submit" class="px-6 py-2.5 text-xs uppercase tracking-widest font-medium text-white rounded-sm"
+              style="background:#E8560A;" onmouseover="this.style.background='#1A1410'" onmouseout="this.style.background='#E8560A'">
+        Add to Website
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- APPROVED LIST -->
+<div class="rounded-sm border overflow-hidden" style="background:white;border-color:rgba(196,154,42,0.12);">
+  <div class="px-6 py-4" style="background:#FAF7F2;border-bottom:1px solid rgba(196,154,42,0.1);">
+    <span class="text-[0.68rem] uppercase tracking-wider font-medium" style="color:#7A6A5A;">
+      Live on Website — {{testimonials|length}} Review{% if testimonials|length != 1 %}s{% endif %}
+    </span>
+  </div>
+  <div>
+    {% for t in testimonials %}
+    <div class="px-6 py-5 flex items-start justify-between gap-6" style="border-top:1px solid rgba(196,154,42,0.07);">
+      <div class="flex items-start gap-4 flex-1">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0"
+             style="background:#FDF0E8;color:#E8560A;font-family:'Cormorant Garamond',serif;">{{t['initials']}}</div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-1 flex-wrap">
+            <span class="font-medium text-sm" style="color:#1A1410;">{{t['name']}}</span>
+            <span class="text-xs font-light" style="color:#7A6A5A;">{{t['role'] or '—'}}</span>
+            <div class="flex gap-0.5">
+              {% for i in range(5) %}<svg width="11" height="11" viewBox="0 0 24 24" fill="{% if i < (t['rating'] or 5) %}#C49A2A{% else %}none{% endif %}" stroke="#C49A2A" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>{% endfor %}
+            </div>
+            {% if t['source'] == 'public' %}
+            <span class="text-[0.6rem] px-2 py-0.5 rounded-sm uppercase" style="background:#FDF0E8;color:#E8560A;">Visitor Review</span>
+            {% else %}
+            <span class="text-[0.6rem] px-2 py-0.5 rounded-sm uppercase" style="background:#FAF7F2;color:#7A6A5A;">Admin Added</span>
+            {% endif %}
+          </div>
+          <p class="font-serif text-sm italic leading-relaxed" style="color:#3D3028;">"{{t['content'][:120]}}{% if t['content']|length > 120 %}…{% endif %}"</p>
+        </div>
+      </div>
+      <form method="POST" class="flex-shrink-0">
+        <input type="hidden" name="action" value="delete"/>
+        <input type="hidden" name="testimonial_id" value="{{t['id']}}"/>
+        <button type="submit" class="text-xs px-3 py-1.5 border rounded-sm"
+                style="border-color:rgba(232,86,10,0.3);color:#B8400A;"
+                onclick="return confirm('Remove this review from the website?')"
+                onmouseover="this.style.background='#FDF0E8'" onmouseout="this.style.background='transparent'">
+          Remove
+        </button>
+      </form>
+    </div>
+    {% endfor %}
+    {% if not testimonials %}
+    <div class="px-6 py-10 text-center text-sm font-light" style="color:#7A6A5A;">No approved reviews yet. Approve pending reviews above or add one manually.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

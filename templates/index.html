@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anand Vrindavan Das — Life Coach | Corporate Trainer | Speaker</title>
+  <meta name="description" content="Anand Vrindavan Das — Director of SRIJAN, Life Coach, Corporate Trainer & Spiritual Speaker. Bridging ancient wisdom with modern leadership."/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            saffron: { DEFAULT: '#E8560A', light: '#F4874A', pale: '#FDF0E8', dark: '#B8400A' },
+            gold:    { DEFAULT: '#C49A2A', light: '#E8C55A', pale: '#FBF6E8' },
+            ink:     { DEFAULT: '#1A1410', mid: '#3D3028', soft: '#7A6A5A' },
+            parchment: { DEFAULT: '#FAF7F2', dark: '#F0EBE0' },
+          },
+          animation: {
+            'fade-up':    'fadeUp 0.7s ease forwards',
+            'fade-in':    'fadeIn 0.5s ease forwards',
+            'float':      'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeUp:  { from: { opacity: '0', transform: 'translateY(32px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+            fadeIn:  { from: { opacity: '0' }, to: { opacity: '1' } },
+            float:   { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-12px)' } },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --saffron: #E8560A;
+      --gold: #C49A2A;
+      --ink: #1A1410;
+      --parchment: #FAF7F2;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--parchment); color: var(--ink); }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--parchment); }
+    ::-webkit-scrollbar-thumb { background: #F4874A; border-radius: 2px; }
+    ::selection { background: #FDF0E8; color: var(--saffron); }
+
+    /* Noise texture */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.5;
+    }
+
+    /* Gold ornament ring */
+    .ring-ornament::before {
+      content: ''; position: absolute;
+      top: -5%; right: -8%; width: 55vw; height: 55vw;
+      max-width: 680px; max-height: 680px;
+      border-radius: 50%; border: 1px solid rgba(196,154,42,0.10);
+    }
+    .ring-ornament::after {
+      content: ''; position: absolute;
+      top: calc(-5% + 60px); right: calc(-8% + 60px);
+      width: calc(55vw - 120px); height: calc(55vw - 120px);
+      max-width: 560px; max-height: 560px;
+      border-radius: 50%; border: 1px solid rgba(232,86,10,0.07);
+    }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* Nav blur */
+    .nav-blur { background: rgba(250,247,242,0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+
+    /* Gold gradient separator */
+    .gold-line { height: 1px; background: linear-gradient(to right, transparent, rgba(196,154,42,0.35), transparent); }
+
+    /* Section label line */
+    .label-line::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--saffron); vertical-align: middle; margin-right: 10px; }
+
+    /* Service card hover line */
+    .service-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--saffron); transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    /* Image frame */
+    .img-frame::after { content: ''; position: absolute; top: 18px; left: 18px; right: -18px; bottom: -18px; border: 1px solid rgba(196,154,42,0.35); border-radius: 2px; z-index: -1; }
+
+    /* Custom form focus */
+    .form-input { width: 100%; background: white; border: 1px solid rgba(196,154,42,0.25); border-radius: 2px; padding: 13px 16px; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: var(--ink); outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    .form-input:focus { border-color: var(--saffron); box-shadow: 0 0 0 3px rgba(232,86,10,0.08); }
+    select.form-input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A6A5A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; cursor: pointer; }
+
+    /* Toast */
+    #toast { position: fixed; bottom: 32px; right: 32px; z-index: 9999; transform: translateY(80px); opacity: 0; transition: all 0.4s cubic-bezier(0.4,0,0.2,1); }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Mobile menu */
+    #mobileMenu { display: none; position: fixed; inset: 0; background: rgba(250,247,242,0.97); backdrop-filter: blur(20px); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 36px; }
+    #mobileMenu.open { display: flex; }
+
+    /* Hamburger active */
+    .ham-open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .ham-open span:nth-child(2) { opacity: 0; }
+    .ham-open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Value card hover */
+    .value-card { transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s; }
+    .value-card:hover { transform: translateX(8px); box-shadow: -4px 4px 20px rgba(26,20,16,0.07); }
+
+    /* Gallery hover */
+    .gallery-item { transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+    .gallery-item:hover { transform: scale(1.025); z-index: 2; }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay { opacity: 0; transition: opacity 0.3s; }
+
+    /* Testimonial card */
+    .testi-card { transition: box-shadow 0.3s; }
+    .testi-card:hover { box-shadow: 0 12px 40px rgba(26,20,16,0.08); }
+
+    /* Event card hover */
+    .event-card { transition: transform 0.3s, border-color 0.3s, background 0.3s; }
+    .event-card:hover { transform: translateY(-4px); border-color: rgba(196,154,42,0.4); background: rgba(255,255,255,0.06); }
+
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+
+    /* Stat counter */
+    .stat-num { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="relative">
+
+<!-- ──────────── TOAST NOTIFICATION ──────────── -->
+<div id="toast">
+  <div class="flex items-center gap-3 bg-ink text-parchment-DEFAULT px-6 py-4 rounded-sm shadow-2xl" style="background:#1A1410;color:#FAF7F2;">
+    <span id="toast-icon" class="text-lg">✓</span>
+    <span id="toast-msg" class="text-sm font-sans"></span>
+  </div>
+</div>
+
+<!-- ──────────── NAVBAR ──────────── -->
+<nav id="navbar" class="nav-blur fixed top-0 left-0 right-0 z-50 border-b transition-shadow duration-300" style="border-color:rgba(196,154,42,0.12);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-16 lg:h-[68px]">
+    <a href="#hero" class="font-serif text-xl lg:text-2xl font-semibold text-ink-DEFAULT tracking-tight" style="color:#1A1410;">
+      Anand <span style="color:#E8560A;">Vrindavan</span> Das
+    </a>
+    <ul class="hidden lg:flex items-center gap-9">
+      {% for item in [('about','About'),('services','Services'),('events','Events'),('gallery','Gallery'),('reviews','Reviews'),('contact','Contact')] %}
+      <li>
+        <a href="#{{item[0]}}" class="text-xs font-sans uppercase tracking-widest transition-colors duration-200 font-light"
+           style="color:#7A6A5A;" onmouseover="this.style.color='#E8560A'" onmouseout="this.style.color='#7A6A5A'">
+          {{item[1]}}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <a href="#contact"
+       class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-widest font-medium border border-saffron transition-all duration-250 rounded-sm"
+       style="border-color:#E8560A;color:#E8560A;"
+       onmouseover="this.style.background='#E8560A';this.style.color='white';"
+       onmouseout="this.style.background='transparent';this.style.color='#E8560A';">
+      Book a Session
+    </a>
+    <!-- Hamburger -->
+    <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 p-1" onclick="toggleMenu()" aria-label="Menu">
+      <span class="block w-6 h-px bg-ink-DEFAULT transition-all duration-300" style="background:#1A1410;"></span>
+      <span class="block w-6 h-px bg-ink-DEFAULT transition-all duration-300" style="background:#1A1410;"></span>
+      <span class="block w-6 h-px bg-ink-DEFAULT transition-all duration-300" style="background:#1A1410;"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu">
+  {% for item in [('about','About'),('services','Services'),('events','Events'),('gallery','Gallery'),('reviews','Reviews'),('contact','Contact')] %}
+  <a href="#{{item[0]}}" onclick="toggleMenu()"
+     class="font-serif text-4xl font-light transition-colors duration-200"
+     style="color:#1A1410;" onmouseover="this.style.color='#E8560A'" onmouseout="this.style.color='#1A1410'">
+    {{item[1]}}
+  </a>
+  {% endfor %}
+</div>
+
+<!-- ──────────── HERO ──────────── -->
+<section id="hero" class="relative min-h-screen grid lg:grid-cols-2 items-center gap-16 px-6 lg:px-[8%] pt-28 pb-20 overflow-hidden ring-ornament">
+  <div class="relative z-10">
+    <div class="reveal label-line text-xs font-medium uppercase tracking-[0.14em] mb-7" style="color:#E8560A;">
+      Director · SRIJAN
+    </div>
+    <h1 class="reveal delay-1 font-serif font-light leading-[1.08] mb-3" style="font-size:clamp(3.2rem,6vw,5.2rem);color:#1A1410;letter-spacing:-0.01em;">
+      <em class="italic" style="color:#E8560A;">Anand</em><br>
+      Vrindavan<br>
+      <span class="font-semibold not-italic">Das</span>
+    </h1>
+    <!-- Gold Divider -->
+    <div class="reveal delay-2 flex items-center gap-3 my-7">
+      <div class="flex-1 h-px" style="background:linear-gradient(to right,#C49A2A,transparent);"></div>
+      <span class="text-base" style="color:#C49A2A;">✦</span>
+      <div class="flex-1 h-px" style="background:linear-gradient(to left,#C49A2A,transparent);"></div>
+    </div>
+    <p class="reveal delay-2 text-[1.05rem] leading-[1.78] font-light max-w-[420px] mb-10" style="color:#7A6A5A;">
+      Bridging the timeless wisdom of ancient scriptures with modern leadership — as a Life Coach, Corporate Trainer &amp; Spiritual Speaker rooted in Bhagavad Gita philosophy.
+    </p>
+    <div class="reveal delay-3 flex flex-wrap gap-4">
+      <a href="#contact"
+         class="inline-flex items-center gap-2.5 px-8 py-4 text-xs uppercase tracking-widest font-medium text-white rounded-sm relative overflow-hidden transition-all duration-250 group"
+         style="background:#E8560A;"
+         onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(232,86,10,0.3)';"
+         onmouseout="this.style.transform='none';this.style.boxShadow='none';">
+        Book a Session
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#about"
+         class="inline-flex items-center gap-2.5 px-8 py-4 text-xs uppercase tracking-widest border rounded-sm transition-all duration-250 font-light"
+         style="border-color:rgba(26,20,16,0.22);color:#1A1410;"
+         onmouseover="this.style.borderColor='#E8560A';this.style.color='#E8560A';this.style.transform='translateY(-2px)';"
+         onmouseout="this.style.borderColor='rgba(26,20,16,0.22)';this.style.color='#1A1410';this.style.transform='none';">
+        Explore More
+      </a>
+    </div>
+    <!-- Stats -->
+    <div class="reveal delay-4 flex gap-10 mt-14 pt-10" style="border-top:1px solid rgba(196,154,42,0.18);">
+      <div>
+        <div class="stat-num font-serif text-[2.2rem] font-semibold leading-none mb-1" style="color:#1A1410;">500+</div>
+        <div class="text-[0.7rem] uppercase tracking-[0.1em]" style="color:#7A6A5A;">Lives Transformed</div>
+      </div>
+      <div>
+        <div class="stat-num font-serif text-[2.2rem] font-semibold leading-none mb-1" style="color:#1A1410;">10+</div>
+        <div class="text-[0.7rem] uppercase tracking-[0.1em]" style="color:#7A6A5A;">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num font-serif text-[2.2rem] font-semibold leading-none mb-1" style="color:#1A1410;">50+</div>
+        <div class="text-[0.7rem] uppercase tracking-[0.1em]" style="color:#7A6A5A;">Workshops Led</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Visual -->
+  <div class="reveal delay-2 hidden lg:flex justify-center relative z-10">
+    <div class="img-frame relative w-[360px]">
+      <div class="w-full aspect-[3/4] rounded-sm overflow-hidden">
+        <img src="/static/images/anand.jpeg"
+             alt="Anand Vrindavan Das"
+             class="w-full h-full object-cover object-top"/>
+      </div>
+      <!-- Badge -->
+      <div class="absolute -left-6 bottom-7 bg-white border rounded-sm px-5 py-3.5 shadow-lg" style="border-color:rgba(196,154,42,0.2);">
+        <div class="font-serif text-base font-semibold" style="color:#1A1410;">Anand Vrindavan Das</div>
+        <div class="text-[0.68rem] uppercase tracking-wider mt-0.5" style="color:#E8560A;">Life Coach · Speaker · Trainer</div>
+      </div>
+    </div>
+    <!-- Decorative dots -->
+    <div class="absolute -top-5 right-6 w-14 h-14 rounded-full border" style="background:#FBF6E8;border-color:rgba(196,154,42,0.25);animation:float 6s ease-in-out infinite;"></div>
+    <div class="absolute bottom-14 -left-3 w-7 h-7 rounded-full" style="background:#FDF0E8;border:1px solid rgba(196,154,42,0.2);animation:float 8s ease-in-out infinite 1s;"></div>
+  </div>
+</section>
+
+<!-- Gold separator -->
+<div class="gold-line mx-[5%]"></div>
+
+<!-- ──────────── ABOUT ──────────── -->
+<section id="about" class="py-28 px-6 lg:px-[8%]" style="background:white;">
+  <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+    <div>
+      <div class="reveal label-line text-xs font-medium uppercase tracking-[0.14em] mb-4" style="color:#E8560A;">Who I Am</div>
+      <h2 class="reveal delay-1 font-serif font-light leading-[1.15] mb-6" style="font-size:clamp(2rem,3.5vw,2.9rem);color:#1A1410;">
+        Ancient Wisdom.<br><em class="italic" style="color:#E8560A;">Modern Impact.</em>
+      </h2>
+      <p class="reveal delay-2 text-[1rem] leading-[1.8] font-light mb-6" style="color:#7A6A5A;">
+        Anand Vrindavan Das is a devoted practitioner of Vaishnava philosophy and the Director of SRIJAN — an initiative committed to transforming individuals from the inside out. With roots in ISKCON's rich tradition and a career spanning corporate boardrooms to spiritual retreats, he offers a rare integration of inner purpose and outer performance.
+      </p>
+      <blockquote class="reveal delay-2 font-serif text-xl italic leading-relaxed border-l-2 pl-6 my-8" style="color:#1A1410;border-color:#C49A2A;">
+        "Real leadership begins with knowing who you are — not just what you do."
+      </blockquote>
+      <p class="reveal delay-3 text-[1rem] leading-[1.8] font-light mb-7" style="color:#7A6A5A;">
+        His approach is not about escaping the world, but engaging it with clarity, compassion, and an unshakeable sense of identity drawn from Bhagavad Gita wisdom.
+      </p>
+      <div class="reveal delay-3 flex flex-wrap gap-2.5">
+        {% for tag in ['Bhagavad Gita','ISKCON Practitioner','SRIJAN Director','Corporate Trainer','Life Coach','Public Speaker'] %}
+        <span class="text-[0.72rem] uppercase tracking-wide px-4 py-2 border rounded-sm font-light"
+              style="border-color:rgba(196,154,42,0.3);color:#3D3028;background:#FBF6E8;">{{tag}}</span>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      {% for card in [
+        ('01','Purpose-Driven Living','Helping individuals discover their dharma — the unique role they are meant to play — and align their life accordingly.'),
+        ('02','Conscious Leadership','Training corporate leaders to lead from values, not just strategy — building teams rooted in trust and higher purpose.'),
+        ('03','Inner Transformation','One-on-one coaching journeys that go beyond goals — addressing the root patterns that shape behaviour and outcomes.')
+      ] %}
+      <div class="value-card reveal delay-{{loop.index}} p-8 mb-4 rounded-sm border" style="background:#FAF7F2;border-color:rgba(196,154,42,0.15);">
+        <div class="font-serif text-4xl font-semibold leading-none mb-2 opacity-30" style="color:#C49A2A;">{{card[0]}}</div>
+        <div class="font-serif text-xl font-semibold mb-2" style="color:#1A1410;">{{card[1]}}</div>
+        <div class="text-sm leading-relaxed font-light" style="color:#7A6A5A;">{{card[2]}}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Gold separator -->
+<div class="gold-line mx-[5%]"></div>
+
+<!-- ──────────── SERVICES ──────────── -->
+<section id="services" class="py-28 px-6 lg:px-[8%]" style="background:#FAF7F2;">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 mb-16">
+      <div class="max-w-xl">
+        <div class="reveal label-line text-xs font-medium uppercase tracking-[0.14em] mb-4" style="color:#E8560A;">What I Offer</div>
+        <h2 class="reveal delay-1 font-serif font-light leading-[1.15]" style="font-size:clamp(2rem,3.5vw,2.9rem);color:#1A1410;">
+          Services Rooted in<br><em class="italic" style="color:#E8560A;">Timeless Principles</em>
+        </h2>
+        <p class="reveal delay-2 text-sm font-light mt-3" style="color:#7A6A5A;">Each offering is designed to create lasting change — not temporary motivation.</p>
+      </div>
+      <a href="#contact" class="reveal delay-2 inline-flex items-center gap-2.5 px-7 py-4 text-xs uppercase tracking-widest font-medium text-white rounded-sm transition-all duration-250"
+         style="background:#E8560A;"
+         onmouseover="this.style.background='#1A1410'"
+         onmouseout="this.style.background='#E8560A'">
+        Enquire Now
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-[2px]" style="background:rgba(196,154,42,0.12);">
+      <!-- Life Coaching -->
+      <div class="service-card relative overflow-hidden p-12 bg-white transition-all duration-350 reveal"
+           onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(26,20,16,0.08)';"
+           onmouseout="this.style.transform='none';this.style.boxShadow='none';">
+        <div class="absolute top-8 right-8 font-serif text-6xl font-semibold leading-none pointer-events-none select-none" style="color:#FDF0E8;">01</div>
+        <svg class="w-11 h-11 mb-7" style="color:#E8560A;" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="24" cy="18" r="8"/><path d="M8 40c0-8.8 7.2-16 16-16s16 7.2 16 16"/>
+        </svg>
+        <h3 class="font-serif text-2xl font-semibold mb-4" style="color:#1A1410;">Life Coaching</h3>
+        <p class="text-sm leading-[1.78] font-light mb-6" style="color:#7A6A5A;">A deeply personal journey to reconnect with your true self, overcome limiting beliefs, and create a life aligned with your highest purpose.</p>
+        <ul class="space-y-2.5">
+          {% for f in ['1-on-1 personalised sessions','Bhagavad Gita–based framework','Clarity on purpose & direction','Relationship & communication coaching','Ongoing accountability & support'] %}
+          <li class="text-xs flex items-start gap-2.5 font-light" style="color:#3D3028;">
+            <span class="mt-0.5 text-[0.6rem] flex-shrink-0" style="color:#C49A2A;">◈</span>{{f}}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Corporate Training -->
+      <div class="service-card relative overflow-hidden p-12 bg-white transition-all duration-350 reveal delay-1"
+           onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(26,20,16,0.08)';"
+           onmouseout="this.style.transform='none';this.style.boxShadow='none';">
+        <div class="absolute top-8 right-8 font-serif text-6xl font-semibold leading-none pointer-events-none select-none" style="color:#FDF0E8;">02</div>
+        <svg class="w-11 h-11 mb-7" style="color:#E8560A;" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="6" y="14" width="36" height="26" rx="3"/><path d="M16 14V10a2 2 0 012-2h12a2 2 0 012 2v4"/>
+          <path d="M24 22v8M20 26h8" stroke-linecap="round"/>
+        </svg>
+        <h3 class="font-serif text-2xl font-semibold mb-4" style="color:#1A1410;">Corporate Training</h3>
+        <p class="text-sm leading-[1.78] font-light mb-6" style="color:#7A6A5A;">Customised workshops bringing ancient wisdom to the modern workplace — improving culture, leadership, and sustained performance.</p>
+        <ul class="space-y-2.5">
+          {% for f in ['Leadership development workshops','Team culture & values alignment','Stress management & resilience','Communication & emotional intelligence','Tailored for your organisation'] %}
+          <li class="text-xs flex items-start gap-2.5 font-light" style="color:#3D3028;">
+            <span class="mt-0.5 text-[0.6rem] flex-shrink-0" style="color:#C49A2A;">◈</span>{{f}}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Keynote Speaking -->
+      <div class="service-card relative overflow-hidden p-12 bg-white transition-all duration-350 reveal delay-2"
+           onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(26,20,16,0.08)';"
+           onmouseout="this.style.transform='none';this.style.boxShadow='none';">
+        <div class="absolute top-8 right-8 font-serif text-6xl font-semibold leading-none pointer-events-none select-none" style="color:#FDF0E8;">03</div>
+        <svg class="w-11 h-11 mb-7" style="color:#E8560A;" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M24 4C13 4 4 13 4 24c0 5.4 2.1 10.3 5.5 13.9L8 44l6.5-1.5C17.4 44 20.6 44 24 44c11 0 20-9 20-20S35 4 24 4z"/>
+          <path d="M16 20h16M16 26h10" stroke-linecap="round"/>
+        </svg>
+        <h3 class="font-serif text-2xl font-semibold mb-4" style="color:#1A1410;">Keynote Speaking</h3>
+        <p class="text-sm leading-[1.78] font-light mb-6" style="color:#7A6A5A;">Compelling, story-rich keynotes that leave audiences not just informed, but genuinely moved to live and lead differently.</p>
+        <ul class="space-y-2.5">
+          {% for f in ['Spiritual & philosophical keynotes','Youth and student programmes','Festival & cultural events','Corporate conferences & summits','Customised theme & content'] %}
+          <li class="text-xs flex items-start gap-2.5 font-light" style="color:#3D3028;">
+            <span class="mt-0.5 text-[0.6rem] flex-shrink-0" style="color:#C49A2A;">◈</span>{{f}}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── EVENTS ──────────── -->
+<section id="events" class="py-28 px-6 lg:px-[8%]" style="background:#1A1410;">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-16">
+      <div class="reveal label-line text-xs font-medium uppercase tracking-[0.14em] mb-4" style="color:#E8C55A;">Upcoming & Recent</div>
+      <h2 class="reveal delay-1 font-serif font-light leading-[1.15]" style="font-size:clamp(2rem,3.5vw,2.9rem);color:#FAF7F2;">
+        Events & <em class="italic" style="color:#E8560A;">Programmes</em>
+      </h2>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-6">
+      {% for event in events %}
+      {% if event['is_featured'] %}
+      <div class="event-card reveal lg:col-span-2 grid lg:grid-cols-[1fr_auto] gap-10 items-start border rounded-sm p-9"
+           style="border-color:rgba(232,86,10,0.25);background:rgba(232,86,10,0.05);">
+        <div>
+          <span class="inline-block text-[0.67rem] uppercase tracking-[0.14em] px-3 py-1.5 rounded-sm mb-5 font-medium" style="background:#E8560A;color:white;">Upcoming Event</span>
+          <div class="font-serif text-sm mb-3" style="color:#E8C55A;letter-spacing:0.04em;">{{event['event_date']}}</div>
+          <h3 class="font-serif text-2xl font-semibold mb-3 leading-tight" style="color:#FAF7F2;">{{event['title']}}</h3>
+          <p class="text-sm leading-[1.72] font-light" style="color:rgba(250,247,242,0.6);">{{event['description']}}</p>
+          <div class="flex flex-wrap gap-5 mt-5">
+            <span class="text-[0.75rem] uppercase tracking-wide font-light" style="color:rgba(250,247,242,0.4);">📍 {{event['location']}}</span>
+            <span class="text-[0.75rem] uppercase tracking-wide font-light" style="color:rgba(250,247,242,0.4);">🎟 Open to All</span>
+          </div>
+        </div>
+        {% if event['form_url'] %}
+        <a href="{{event['form_url']}}" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-7 py-4 border text-xs uppercase tracking-widest rounded-sm transition-all duration-250 whitespace-nowrap self-center"
+           style="border-color:rgba(232,86,10,0.5);color:#F4874A;"
+           onmouseover="this.style.background='#E8560A';this.style.borderColor='#E8560A';this.style.color='white';"
+           onmouseout="this.style.background='transparent';this.style.borderColor='rgba(232,86,10,0.5)';this.style.color='#F4874A';">
+          Register Now ↗
+        </a>
+        {% else %}
+        <a href="#contact"
+           class="inline-flex items-center gap-2 px-7 py-4 border text-xs uppercase tracking-widest rounded-sm transition-all duration-250 whitespace-nowrap self-center"
+           style="border-color:rgba(232,86,10,0.5);color:#F4874A;"
+           onmouseover="this.style.background='#E8560A';this.style.borderColor='#E8560A';this.style.color='white';"
+           onmouseout="this.style.background='transparent';this.style.borderColor='rgba(232,86,10,0.5)';this.style.color='#F4874A';">
+          Register Interest
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        {% endif %}
+      </div>
+      {% else %}
+      <div class="event-card reveal border rounded-sm p-9" style="border-color:rgba(250,247,242,0.1);background:rgba(255,255,255,0.03);">
+        <div class="font-serif text-sm mb-3" style="color:#E8C55A;">{{event['event_date']}}</div>
+        <h3 class="font-serif text-xl font-semibold mb-3 leading-tight" style="color:#FAF7F2;">{{event['title']}}</h3>
+        <p class="text-sm leading-relaxed font-light" style="color:rgba(250,247,242,0.55);">{{event['description']}}</p>
+        <div class="flex gap-5 mt-5 flex-wrap">
+          <span class="text-[0.72rem] uppercase tracking-wide font-light" style="color:rgba(250,247,242,0.35);">📍 {{event['location']}}</span>
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── GALLERY ──────────── -->
+<section id="gallery" class="py-28 px-6 lg:px-[8%]" style="background:white;">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-14">
+      <div class="reveal label-line text-xs font-medium uppercase tracking-[0.14em] mb-4" style="color:#E8560A;">Moments & Memories</div>
+      <h2 class="reveal delay-1 font-serif font-light leading-[1.15]" style="font-size:clamp(2rem,3.5vw,2.9rem);color:#1A1410;">
+        A Life <em class="italic" style="color:#E8560A;">In Service</em>
+      </h2>
+      <p class="reveal delay-2 text-sm font-light mt-3 max-w-md" style="color:#7A6A5A;">From ISKCON ceremonies to corporate boardrooms — glimpses of the work and the community.</p>
+    </div>
+
+    <!-- Gallery Grid — 3 photos -->
+    <div class="grid grid-cols-3 gap-3 reveal" style="height:340px;">
+
+      <!-- a3.jpg — left column -->
+      <div class="gallery-item relative overflow-hidden rounded-sm cursor-pointer">
+        <img src="/static/images/gallery3.jpg" alt="With a spiritual figure" class="w-full h-full object-cover object-center"/>
+        <div class="gallery-overlay absolute inset-0 flex items-end p-5" style="background:linear-gradient(to top,rgba(26,20,16,0.7) 0%,transparent 60%);">
+          <span class="font-serif text-sm italic" style="color:white;">In the presence of wisdom</span>
+        </div>
+      </div>
+
+      <!-- a2.jpg — top middle -->
+      <div class="gallery-item relative overflow-hidden rounded-sm cursor-pointer">
+        <img src="/static/images/gallery2.jpg" alt="Speaking at Silicon University" class="w-full h-full object-cover object-center"/>
+        <div class="gallery-overlay absolute inset-0 flex items-end p-5" style="background:linear-gradient(to top,rgba(26,20,16,0.7) 0%,transparent 60%);">
+          <span class="font-serif text-sm italic" style="color:white;">Student Induction Program 2025</span>
+        </div>
+      </div>
+
+      <!-- a1.jpg — top right -->
+      <div class="gallery-item relative overflow-hidden rounded-sm cursor-pointer">
+        <img src="/static/images/gallery1.jpg" alt="Engaged audience" class="w-full h-full object-cover object-center"/>
+        <div class="gallery-overlay absolute inset-0 flex items-end p-5" style="background:linear-gradient(to top,rgba(26,20,16,0.7) 0%,transparent 60%);">
+          <span class="font-serif text-sm italic" style="color:white;">A room full of inspired minds</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Gold separator -->
+<div class="gold-line mx-[5%]"></div>
+
+
+<!-- ──────────── REVIEWS ──────────── -->
+<section id="reviews" class="py-28 px-6 lg:px-[8%]" style="background:#FAF7F2;">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <div class="reveal flex justify-center items-center text-xs font-medium uppercase tracking-[0.14em] mb-4" style="color:#E8560A;">
+        <span class="inline-block w-6 h-px mr-3" style="background:#E8560A;"></span>
+        What People Say
+        <span class="inline-block w-6 h-px ml-3" style="background:#E8560A;"></span>
+      </div>
+      <h2 class="reveal delay-1 font-serif font-light leading-[1.15]" style="font-size:clamp(2rem,3.5vw,2.9rem);color:#1A1410;">
+        Lives <em class="italic" style="color:#E8560A;">Transformed</em>
+      </h2>
+      <p class="reveal delay-2 text-sm font-light mt-3" style="color:#7A6A5A;">Real words from real people — unedited, unfiltered.</p>
+    </div>
+
+    <!-- ── DYNAMIC REVIEWS GRID ── -->
+    <div id="reviews-grid" class="grid lg:grid-cols-3 gap-6 mb-6">
+      <!-- Skeleton placeholders shown while loading -->
+      {% for t in testimonials %}
+      <div class="testi-card reveal delay-{{loop.index}} bg-white border rounded-sm p-9" style="border-color:rgba(196,154,42,0.12);">
+        <!-- Star rating -->
+        <div class="flex gap-0.5 mb-4">
+          {% for i in range(5) %}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="{% if i < (t['rating'] or 5) %}#C49A2A{% else %}none{% endif %}" stroke="#C49A2A" stroke-width="1.5">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          {% endfor %}
+        </div>
+        <span class="block font-serif text-6xl leading-[0.8] italic mb-4 opacity-30" style="color:#E8C55A;">"</span>
+        <p class="font-serif text-[1.05rem] italic leading-[1.65] mb-7" style="color:#3D3028;">{{t['content']}}</p>
+        <div class="flex items-center gap-3.5 pt-5" style="border-top:1px solid rgba(196,154,42,0.12);">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0"
+               style="background:#FDF0E8;color:#E8560A;font-family:'Cormorant Garamond',serif;">{{t['initials']}}</div>
+          <div>
+            <div class="text-sm font-medium" style="color:#1A1410;">{{t['name']}}</div>
+            <div class="text-xs font-light mt-0.5" style="color:#7A6A5A;">{{t['role'] or 'Visitor'}}</div>
+          </div>
+          {% if t['source'] == 'public' %}
+          <span class="ml-auto text-[0.6rem] uppercase tracking-wider px-2 py-0.5 rounded-sm" style="background:#FDF0E8;color:#E8560A;">Verified</span>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Load more / count indicator -->
+    <div class="text-center mb-20">
+      <span id="reviews-count" class="text-xs font-light" style="color:#7A6A5A;"></span>
+    </div>
+
+    <!-- ── WRITE A REVIEW FORM ── -->
+    <div class="reveal max-w-2xl mx-auto">
+      <div class="rounded-sm border overflow-hidden" style="background:white;border-color:rgba(196,154,42,0.15);">
+        <!-- Form header -->
+        <div class="px-8 pt-8 pb-5" style="border-bottom:1px solid rgba(196,154,42,0.1);">
+          <div class="flex items-center gap-3 mb-1">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8560A" stroke-width="1.5">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            <h3 class="font-serif text-xl font-semibold" style="color:#1A1410;">Share Your Experience</h3>
+          </div>
+          <p class="text-xs font-light" style="color:#7A6A5A;">Your review will be visible after a quick approval — usually within 24 hours.</p>
+        </div>
+
+        <div class="px-8 py-7">
+          <!-- Star Selector -->
+          <div class="mb-6">
+            <label class="block text-[0.68rem] uppercase tracking-wider mb-3 font-medium" style="color:#7A6A5A;">Your Rating *</label>
+            <div class="flex gap-2" id="star-selector">
+              {% for i in range(1,6) %}
+              <button type="button" onclick="setRating({{i}})" data-star="{{i}}"
+                      class="star-btn transition-transform duration-150 hover:scale-110"
+                      aria-label="{{i}} star">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C49A2A" stroke-width="1.5" style="transition:fill 0.15s;">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </button>
+              {% endfor %}
+            </div>
+            <input type="hidden" id="review-rating" value="5"/>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5" style="color:#7A6A5A;">Your Name *</label>
+              <input type="text" id="review-name" placeholder="e.g. Priya Sharma" class="form-input"/>
+            </div>
+            <div>
+              <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5" style="color:#7A6A5A;">Role / City <span style="color:#C49A2A;font-size:0.65rem;">(optional)</span></label>
+              <input type="text" id="review-role" placeholder="e.g. HR Manager, Pune" class="form-input"/>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5" style="color:#7A6A5A;">Your Review *</label>
+            <textarea id="review-content" rows="4" placeholder="Tell others about your experience — what changed for you, what stood out..." class="form-input resize-y"></textarea>
+            <div class="flex justify-end mt-1">
+              <span id="review-char-count" class="text-[0.65rem]" style="color:#7A6A5A;">0 / 500</span>
+            </div>
+          </div>
+
+          <button onclick="submitReview()"
+                  id="review-submit-btn"
+                  class="w-full py-4 text-xs uppercase tracking-widest font-medium text-white rounded-sm transition-all duration-250"
+                  style="background:#E8560A;"
+                  onmouseover="this.style.background='#1A1410'"
+                  onmouseout="this.style.background='#E8560A'">
+            Submit Review ✦
+          </button>
+          <p class="text-center text-xs font-light mt-3" style="color:#7A6A5A;">Reviews are moderated and appear after approval.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ──────────── CONTACT ──────────── -->
+<section id="contact" class="py-28 px-6 lg:px-[8%]" style="background:white;">
+  <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-20 items-start">
+    <div>
+      <div class="reveal label-line text-xs font-medium uppercase tracking-[0.14em] mb-4" style="color:#E8560A;">Get In Touch</div>
+      <h2 class="reveal delay-1 font-serif font-light leading-[1.15] mb-4" style="font-size:clamp(2rem,3.5vw,2.9rem);color:#1A1410;">
+        Begin Your<br><em class="italic" style="color:#E8560A;">Journey</em>
+      </h2>
+      <p class="reveal delay-2 text-sm leading-[1.8] font-light mb-12 max-w-[380px]" style="color:#7A6A5A;">
+        Whether booking a coaching session, bringing a workshop to your organisation, or inviting Anand to speak — reach out and start the conversation.
+      </p>
+      <div class="flex flex-col gap-6">
+        {% for info in [
+          ('📞','Phone / WhatsApp','Available on request — reach out via the form'),
+          ('✉️','Email','Contact via the form for direct email'),
+          ('📸','Instagram','@anand.vrindavan.das')
+        ] %}
+        <div class="reveal delay-{{loop.index + 1}} flex items-start gap-4">
+          <div class="w-10 h-10 rounded-sm flex items-center justify-center text-base flex-shrink-0" style="background:#FDF0E8;color:#E8560A;">{{info[0]}}</div>
+          <div>
+            <div class="text-[0.7rem] uppercase tracking-[0.1em] mb-1" style="color:#7A6A5A;">{{info[1]}}</div>
+            <div class="text-sm" style="color:#1A1410;">{{info[2]}}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Newsletter -->
+      <div class="reveal mt-14 p-7 rounded-sm border" style="background:#FAF7F2;border-color:rgba(196,154,42,0.15);">
+        <div class="font-serif text-xl font-semibold mb-2" style="color:#1A1410;">Stay Connected</div>
+        <p class="text-xs font-light mb-5" style="color:#7A6A5A;">Receive wisdom, event updates &amp; insights in your inbox.</p>
+        <div class="flex gap-2">
+          <input type="email" id="newsletter-email" placeholder="your@email.com" class="form-input flex-1"/>
+          <button onclick="subscribeNewsletter()" class="px-5 py-3 text-xs uppercase tracking-wider font-medium text-white rounded-sm transition-colors"
+                  style="background:#E8560A;" onmouseover="this.style.background='#1A1410'" onmouseout="this.style.background='#E8560A'">
+            Subscribe
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKING FORM -->
+    <div class="reveal delay-1 rounded-sm border p-12" style="background:#FAF7F2;border-color:rgba(196,154,42,0.15);">
+      <div class="font-serif text-2xl font-semibold mb-8" style="color:#1A1410;">Book a Session</div>
+      <form id="contactForm" onsubmit="submitContact(event)">
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-[0.7rem] uppercase tracking-[0.1em] mb-2" style="color:#7A6A5A;">First Name *</label>
+            <input type="text" name="first_name" placeholder="Your name" class="form-input" required/>
+          </div>
+          <div>
+            <label class="block text-[0.7rem] uppercase tracking-[0.1em] mb-2" style="color:#7A6A5A;">Last Name *</label>
+            <input type="text" name="last_name" placeholder="Last name" class="form-input" required/>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="block text-[0.7rem] uppercase tracking-[0.1em] mb-2" style="color:#7A6A5A;">Email Address *</label>
+          <input type="email" name="email" placeholder="you@example.com" class="form-input" required/>
+        </div>
+        <div class="mb-4">
+          <label class="block text-[0.7rem] uppercase tracking-[0.1em] mb-2" style="color:#7A6A5A;">Phone / WhatsApp</label>
+          <input type="tel" name="phone" placeholder="+91 00000 00000" class="form-input"/>
+        </div>
+        <div class="mb-4">
+          <label class="block text-[0.7rem] uppercase tracking-[0.1em] mb-2" style="color:#7A6A5A;">I Am Interested In *</label>
+          <select name="service" class="form-input" required>
+            <option value="" disabled selected>Select a service</option>
+            <option>Life Coaching (1-on-1)</option>
+            <option>Corporate Training</option>
+            <option>Keynote Speaking</option>
+            <option>Deepdaan Festival / Events</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="mb-6">
+          <label class="block text-[0.7rem] uppercase tracking-[0.1em] mb-2" style="color:#7A6A5A;">Tell Me More *</label>
+          <textarea name="message" rows="4" placeholder="Share what you're looking for or any questions..." class="form-input resize-y" required></textarea>
+        </div>
+        <button type="submit" id="submitBtn"
+                class="w-full py-4 text-xs uppercase tracking-widest font-medium text-white rounded-sm transition-all duration-250"
+                style="background:#E8560A;"
+                onmouseover="this.style.background='#1A1410'"
+                onmouseout="this.style.background='#E8560A'">
+          Send Message →
+        </button>
+        <p class="text-center text-xs font-light mt-4" style="color:#7A6A5A;">I personally read and respond to every message.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── FOOTER ──────────── -->
+<footer style="background:#1A1410;" class="px-6 lg:px-[8%] pt-16 pb-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col lg:flex-row justify-between gap-12 pb-10" style="border-bottom:1px solid rgba(250,247,242,0.08);">
+      <div class="max-w-xs">
+        <div class="font-serif text-2xl font-semibold mb-3" style="color:#FAF7F2;">
+          Anand <span style="color:#E8C55A;">Vrindavan</span> Das
+        </div>
+        <p class="text-sm leading-[1.7] font-light" style="color:rgba(250,247,242,0.4);">
+          Bridging ancient wisdom with modern life — through coaching, training, and speaking rooted in Bhagavad Gita philosophy.
+        </p>
+      </div>
+      <div class="flex gap-16 flex-wrap">
+        <div>
+          <h4 class="text-[0.68rem] uppercase tracking-[0.12em] mb-4" style="color:rgba(250,247,242,0.3);">Navigate</h4>
+          <ul class="space-y-2.5">
+            {% for link in [('#about','About'),('#services','Services'),('#events','Events'),('#gallery','Gallery'),('#reviews','Reviews'),('#contact','Contact')] %}
+            <li><a href="{{link[0]}}" class="text-sm font-light transition-colors" style="color:rgba(250,247,242,0.5);"
+                   onmouseover="this.style.color='#E8C55A'" onmouseout="this.style.color='rgba(250,247,242,0.5)'">{{link[1]}}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[0.68rem] uppercase tracking-[0.12em] mb-4" style="color:rgba(250,247,242,0.3);">Services</h4>
+          <ul class="space-y-2.5">
+            {% for s in ['Life Coaching','Corporate Training','Keynote Speaking'] %}
+            <li><a href="#services" class="text-sm font-light transition-colors" style="color:rgba(250,247,242,0.5);"
+                   onmouseover="this.style.color='#E8C55A'" onmouseout="this.style.color='rgba(250,247,242,0.5)'">{{s}}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[0.68rem] uppercase tracking-[0.12em] mb-4" style="color:rgba(250,247,242,0.3);">Connect</h4>
+          <ul class="space-y-2.5">
+            <li><a href="https://www.instagram.com/anand.vrindavan.das/" target="_blank" class="text-sm font-light transition-colors" style="color:rgba(250,247,242,0.5);"
+                   onmouseover="this.style.color='#E8C55A'" onmouseout="this.style.color='rgba(250,247,242,0.5)'">Instagram</a></li>
+            <li><a href="#contact" class="text-sm font-light transition-colors" style="color:rgba(250,247,242,0.5);"
+                   onmouseover="this.style.color='#E8C55A'" onmouseout="this.style.color='rgba(250,247,242,0.5)'">Book a Session</a></li>
+            <li><a href="/admin" class="text-sm font-light transition-colors" style="color:rgba(250,247,242,0.2);"
+                   onmouseover="this.style.color='#E8C55A'" onmouseout="this.style.color='rgba(250,247,242,0.2)'">Admin Panel</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-6">
+      <div class="text-xs font-light" style="color:rgba(250,247,242,0.25);">© 2025 Anand Vrindavan Das · SRIJAN. All rights reserved.</div>
+      <div class="flex gap-3">
+        <a href="https://www.instagram.com/anand.vrindavan.das/" target="_blank"
+           class="w-9 h-9 border flex items-center justify-center rounded-sm text-sm transition-all"
+           style="border-color:rgba(250,247,242,0.12);color:rgba(250,247,242,0.45);"
+           onmouseover="this.style.borderColor='#E8C55A';this.style.color='#E8C55A';"
+           onmouseout="this.style.borderColor='rgba(250,247,242,0.12)';this.style.color='rgba(250,247,242,0.45)';">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ──────────── JAVASCRIPT ──────────── -->
+<script>
+  // ── Navbar scroll shadow ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.boxShadow = window.scrollY > 20 ? '0 2px 32px rgba(26,20,16,0.08)' : 'none';
+  });
+
+  // ── Mobile menu ──
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const ham = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    ham.classList.toggle('ham-open');
+  }
+
+  // ── Scroll Reveal ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Toast ──
+  function showToast(msg, success = true) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    document.getElementById('toast-icon').textContent = success ? '✓' : '✕';
+    toast.querySelector('div').style.background = success ? '#1A1410' : '#B8400A';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4500);
+  }
+
+  // ── Contact Form Submit ──
+  async function submitContact(e) {
+    e.preventDefault();
+    const form = document.getElementById('contactForm');
+    const btn = document.getElementById('submitBtn');
+    const fd = new FormData(form);
+    const data = Object.fromEntries(fd.entries());
+
+    btn.textContent = 'Sending…';
+    btn.style.background = '#7A6A5A';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const json = await res.json();
+      if (json.success) {
+        showToast(json.message, true);
+        form.reset();
+      } else {
+        showToast(json.message, false);
+      }
+    } catch {
+      showToast('Something went wrong. Please try again.', false);
+    } finally {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '#E8560A';
+      btn.disabled = false;
+    }
+  }
+
+  // ── Newsletter ──
+  async function subscribeNewsletter() {
+    const email = document.getElementById('newsletter-email').value.trim();
+    if (!email) return showToast('Please enter your email address.', false);
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const json = await res.json();
+      showToast(json.message, json.success);
+      if (json.success) document.getElementById('newsletter-email').value = '';
+    } catch {
+      showToast('Something went wrong. Please try again.', false);
+    }
+  }
+
+  // ── Smooth anchor scroll ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // ── Star Rating Selector ──
+  let currentRating = 5;
+  // Init — fill all 5 stars gold by default
+  document.querySelectorAll('.star-btn svg').forEach(svg => svg.setAttribute('fill','#C49A2A'));
+
+  function setRating(val) {
+    currentRating = val;
+    document.getElementById('review-rating').value = val;
+    document.querySelectorAll('.star-btn').forEach((btn, i) => {
+      btn.querySelector('svg').setAttribute('fill', i < val ? '#C49A2A' : 'none');
+    });
+  }
+
+  // ── Char counter ──
+  const reviewContent = document.getElementById('review-content');
+  if (reviewContent) {
+    reviewContent.addEventListener('input', () => {
+      const len = reviewContent.value.length;
+      const counter = document.getElementById('review-char-count');
+      counter.textContent = `${len} / 500`;
+      counter.style.color = len > 480 ? '#E8560A' : '#7A6A5A';
+      if (len > 500) reviewContent.value = reviewContent.value.slice(0, 500);
+    });
+  }
+
+  // ── Submit Review ──
+  async function submitReview() {
+    const name    = document.getElementById('review-name').value.trim();
+    const role    = document.getElementById('review-role').value.trim();
+    const content = document.getElementById('review-content').value.trim();
+    const rating  = parseInt(document.getElementById('review-rating').value);
+    const btn     = document.getElementById('review-submit-btn');
+
+    if (!name)           return showToast('Please enter your name.', false);
+    if (content.length < 10) return showToast('Review must be at least 10 characters.', false);
+
+    btn.textContent = 'Submitting…';
+    btn.style.background = '#7A6A5A';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('/api/review', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, role, content, rating })
+      });
+      const json = await res.json();
+      showToast(json.message, json.success);
+      if (json.success) {
+        document.getElementById('review-name').value    = '';
+        document.getElementById('review-role').value    = '';
+        document.getElementById('review-content').value = '';
+        document.getElementById('review-char-count').textContent = '0 / 500';
+        setRating(5);
+      }
+    } catch {
+      showToast('Something went wrong. Please try again.', false);
+    } finally {
+      btn.textContent = 'Submit Review ✦';
+      btn.style.background = '#E8560A';
+      btn.disabled = false;
+      btn.onmouseover = () => btn.style.background = '#1A1410';
+      btn.onmouseout  = () => btn.style.background = '#E8560A';
+    }
+  }
+
+  // ── Dynamically refresh reviews from API (polls every 60s for newly approved reviews) ──
+  function starHTML(rating) {
+    return Array.from({length:5}, (_,i) =>
+      `<svg width="13" height="13" viewBox="0 0 24 24" fill="${i<rating?'#C49A2A':'none'}" stroke="#C49A2A" stroke-width="1.5">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>`
+    ).join('');
+  }
+
+  function buildReviewCard(r) {
+    const verifiedBadge = r.source === 'public'
+      ? `<span class="ml-auto text-[0.6rem] uppercase tracking-wider px-2 py-0.5 rounded-sm" style="background:#FDF0E8;color:#E8560A;">Verified</span>`
+      : '';
+    return `
+      <div class="testi-card bg-white border rounded-sm p-9" style="border-color:rgba(196,154,42,0.12);opacity:1;">
+        <div class="flex gap-0.5 mb-4">${starHTML(r.rating||5)}</div>
+        <span class="block font-serif text-6xl leading-[0.8] italic mb-4 opacity-30" style="color:#E8C55A;">"</span>
+        <p class="font-serif text-[1.05rem] italic leading-[1.65] mb-7" style="color:#3D3028;">${r.content}</p>
+        <div class="flex items-center gap-3.5 pt-5" style="border-top:1px solid rgba(196,154,42,0.12);">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0"
+               style="background:#FDF0E8;color:#E8560A;font-family:'Cormorant Garamond',serif;">${r.initials}</div>
+          <div>
+            <div class="text-sm font-medium" style="color:#1A1410;">${r.name}</div>
+            <div class="text-xs font-light mt-0.5" style="color:#7A6A5A;">${r.role||'Visitor'}</div>
+          </div>
+          ${verifiedBadge}
+        </div>
+      </div>`;
+  }
+
+  // Baseline = number of server-rendered approved reviews (set once, never from submit)
+  let approvedCount = {{ testimonials|length }};
+
+  // Update the count label on load
+  const reviewsCountEl = document.getElementById('reviews-count');
+  if (reviewsCountEl && approvedCount > 0) {
+    reviewsCountEl.textContent = `${approvedCount} review${approvedCount>1?'s':''} from real visitors`;
+  }
+
+  // Poll every 60 seconds — ONLY re-render if admin approved something new
+  async function pollForNewReviews() {
+    try {
+      const res = await fetch('/api/reviews');
+      const reviews = await res.json();
+      // Only update if a new review was approved since last check
+      if (reviews.length > approvedCount) {
+        approvedCount = reviews.length;
+        const grid = document.getElementById('reviews-grid');
+        grid.innerHTML = reviews.map(buildReviewCard).join('');
+        if (reviewsCountEl) {
+          reviewsCountEl.textContent = `${approvedCount} review${approvedCount>1?'s':''} from real visitors`;
+        }
+      }
+    } catch(e) { /* silent — no network disruption to user */ }
+  }
+
+  // Poll every 60 seconds only (NOT on page load — server renders the initial state correctly)
+  setInterval(pollForNewReviews, 60000);
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends "admin_base.html" %}
+{% block title %}Newsletter{% endblock %}
+{% block content %}
+<div class="mb-8">
+  <h1 class="font-serif text-2xl font-semibold" style="color:#1A1410;font-family:'Cormorant Garamond',serif;">Newsletter Subscribers</h1>
+  <p class="text-sm font-light mt-1" style="color:#7A6A5A;">{{subscribers|length}} total subscribers</p>
+</div>
+<div class="rounded-sm border overflow-hidden" style="background:white;border-color:rgba(196,154,42,0.12);">
+  <table class="w-full text-sm">
+    <thead>
+      <tr style="background:#FAF7F2;border-bottom:1px solid rgba(196,154,42,0.1);">
+        <th class="px-6 py-3 text-left text-[0.68rem] uppercase tracking-wider font-medium" style="color:#7A6A5A;">#</th>
+        <th class="px-6 py-3 text-left text-[0.68rem] uppercase tracking-wider font-medium" style="color:#7A6A5A;">Email</th>
+        <th class="px-6 py-3 text-left text-[0.68rem] uppercase tracking-wider font-medium" style="color:#7A6A5A;">Subscribed On</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in subscribers %}
+      <tr style="border-top:1px solid rgba(196,154,42,0.07);">
+        <td class="px-6 py-3 text-xs" style="color:#7A6A5A;">{{s['id']}}</td>
+        <td class="px-6 py-3 text-sm" style="color:#1A1410;">{{s['email']}}</td>
+        <td class="px-6 py-3 text-xs font-light" style="color:#7A6A5A;">{{s['created_at'][:10]}}</td>
+      </tr>
+      {% endfor %}
+      {% if not subscribers %}
+      <tr><td colspan="3" class="px-6 py-10 text-center text-sm font-light" style="color:#7A6A5A;">No subscribers yet.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

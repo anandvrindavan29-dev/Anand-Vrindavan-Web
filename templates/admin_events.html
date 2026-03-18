@@ -1,0 +1,155 @@
+{% extends "admin_base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<div class="mb-8">
+  <h1 class="font-serif text-2xl font-semibold" style="color:#1A1410;font-family:'Cormorant Garamond',serif;">Events & Programmes</h1>
+  <p class="text-sm font-light mt-1" style="color:#7A6A5A;">Manage events shown on the website</p>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+  <div class="mb-5 px-5 py-3.5 rounded-sm text-sm flex items-center gap-3"
+       style="background:{% if category=='success' %}#E8F5E9;color:#2E7D32;border:1px solid rgba(46,125,50,0.2);{% elif category=='info' %}#E8F4FD;color:#1565C0;border:1px solid rgba(21,101,192,0.2);{% else %}#FDF0E8;color:#B8400A;border:1px solid rgba(232,86,10,0.2);{% endif %}">
+    <span>{% if category=='success' %}✓{% elif category=='info' %}ℹ{% else %}✕{% endif %}</span>
+    {{message}}
+  </div>
+  {% endfor %}
+{% endwith %}
+
+<!-- Add Event Form -->
+<div class="rounded-sm border p-7 mb-8" style="background:white;border-color:rgba(196,154,42,0.12);">
+  <h2 class="font-serif text-lg font-semibold mb-2" style="color:#1A1410;font-family:'Cormorant Garamond',serif;">Add New Event</h2>
+  <p class="text-xs font-light mb-5" style="color:#7A6A5A;">Fill in the details below. Tick "Announce to Subscribers" to instantly email all newsletter subscribers.</p>
+  <form method="POST">
+    <input type="hidden" name="action" value="add"/>
+    <div class="grid grid-cols-2 gap-4 mb-4">
+      <div>
+        <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5" style="color:#7A6A5A;">Title *</label>
+        <input type="text" name="title" required placeholder="Event title" class="w-full border rounded-sm px-3 py-2.5 text-sm outline-none" style="border-color:rgba(196,154,42,0.25);" onfocus="this.style.borderColor='#E8560A'" onblur="this.style.borderColor='rgba(196,154,42,0.25)'"/>
+      </div>
+      <div>
+        <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5" style="color:#7A6A5A;">Date</label>
+        <input type="text" name="event_date" placeholder="e.g. 4 Nov 2025 / Monthly" class="w-full border rounded-sm px-3 py-2.5 text-sm outline-none" style="border-color:rgba(196,154,42,0.25);" onfocus="this.style.borderColor='#E8560A'" onblur="this.style.borderColor='rgba(196,154,42,0.25)'"/>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-4 mb-4">
+      <div>
+        <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5" style="color:#7A6A5A;">Location</label>
+        <input type="text" name="location" placeholder="Venue or city" class="w-full border rounded-sm px-3 py-2.5 text-sm outline-none" style="border-color:rgba(196,154,42,0.25);" onfocus="this.style.borderColor='#E8560A'" onblur="this.style.borderColor='rgba(196,154,42,0.25)'"/>
+      </div>
+      <div>
+        <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5" style="color:#7A6A5A;">Category</label>
+        <select name="category" class="w-full border rounded-sm px-3 py-2.5 text-sm outline-none" style="border-color:rgba(196,154,42,0.25);">
+          <option value="general">General</option>
+          <option value="festival">Festival</option>
+          <option value="workshop">Workshop</option>
+          <option value="satsang">Satsang</option>
+        </select>
+      </div>
+    </div>
+    <div class="mb-4">
+      <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5" style="color:#7A6A5A;">
+        Google Form Registration URL
+        <span class="ml-2 normal-case text-[0.65rem] px-2 py-0.5 rounded-sm" style="background:#FDF0E8;color:#E8560A;">Optional — shows Register button if filled</span>
+      </label>
+      <div class="flex items-center gap-2">
+        <span class="text-base flex-shrink-0" style="color:#C49A2A;">🔗</span>
+        <input type="url" name="form_url" placeholder="https://forms.gle/your-google-form-link"
+               class="w-full border rounded-sm px-3 py-2.5 text-sm outline-none" style="border-color:rgba(196,154,42,0.25);"
+               onfocus="this.style.borderColor='#E8560A'" onblur="this.style.borderColor='rgba(196,154,42,0.25)'"/>
+      </div>
+    </div>
+    <div class="mb-5">
+      <label class="block text-[0.68rem] uppercase tracking-wider mb-1.5" style="color:#7A6A5A;">Description</label>
+      <textarea name="description" rows="3" placeholder="Event description..." class="w-full border rounded-sm px-3 py-2.5 text-sm outline-none resize-y" style="border-color:rgba(196,154,42,0.25);" onfocus="this.style.borderColor='#E8560A'" onblur="this.style.borderColor='rgba(196,154,42,0.25)'"></textarea>
+    </div>
+
+    <!-- Options row -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-5" style="border-top:1px solid rgba(196,154,42,0.1);">
+      <div class="flex flex-wrap gap-5">
+        <label class="flex items-center gap-2 text-sm cursor-pointer" style="color:#3D3028;">
+          <input type="checkbox" name="is_featured" style="accent-color:#E8560A;width:15px;height:15px;"/>
+          Mark as Featured Event
+        </label>
+        <!-- Broadcast checkbox -->
+        <label class="flex items-center gap-2 text-sm cursor-pointer font-medium" style="color:#1A1410;">
+          <input type="checkbox" name="broadcast" id="broadcastCheck" style="accent-color:#E8560A;width:15px;height:15px;" checked/>
+          <span>📢 Announce to all subscribers</span>
+          <span class="text-[0.65rem] px-2 py-0.5 rounded-sm font-normal" style="background:#FDF0E8;color:#E8560A;">Sends email blast</span>
+        </label>
+      </div>
+      <button type="submit" class="px-7 py-2.5 text-xs uppercase tracking-widest font-medium text-white rounded-sm transition-colors"
+              style="background:#E8560A;" onmouseover="this.style.background='#1A1410'" onmouseout="this.style.background='#E8560A'">
+        Add Event
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Events Table -->
+<div class="rounded-sm border overflow-hidden" style="background:white;border-color:rgba(196,154,42,0.12);">
+  <div class="px-5 py-4 flex items-center justify-between" style="background:#FAF7F2;border-bottom:1px solid rgba(196,154,42,0.1);">
+    <span class="text-[0.68rem] uppercase tracking-wider font-medium" style="color:#7A6A5A;">All Events</span>
+    <span class="text-xs font-light" style="color:#7A6A5A;">{{events|length}} total</span>
+  </div>
+  <table class="w-full text-sm">
+    <thead>
+      <tr style="border-bottom:1px solid rgba(196,154,42,0.08);">
+        <th class="px-5 py-3 text-left text-[0.68rem] uppercase tracking-wider font-medium" style="color:#7A6A5A;">Title</th>
+        <th class="px-5 py-3 text-left text-[0.68rem] uppercase tracking-wider font-medium" style="color:#7A6A5A;">Date</th>
+        <th class="px-5 py-3 text-left text-[0.68rem] uppercase tracking-wider font-medium" style="color:#7A6A5A;">Location</th>
+        <th class="px-5 py-3 text-left text-[0.68rem] uppercase tracking-wider font-medium" style="color:#7A6A5A;">Category</th>
+        <th class="px-5 py-3 text-left text-[0.68rem] uppercase tracking-wider font-medium" style="color:#7A6A5A;">Flags</th>
+        <th class="px-5 py-3 text-left text-[0.68rem] uppercase tracking-wider font-medium" style="color:#7A6A5A;">Form</th>
+        <th class="px-5 py-3 text-left text-[0.68rem] uppercase tracking-wider font-medium" style="color:#7A6A5A;">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in events %}
+      <tr style="border-top:1px solid rgba(196,154,42,0.07);{% if not e['is_active'] %}opacity:0.35;{% endif %}">
+        <td class="px-5 py-4">
+          <div class="font-medium" style="color:#1A1410;">{{e['title']}}</div>
+          <div class="text-xs font-light mt-0.5" style="color:#7A6A5A;">{{(e['description'] or '')[:60]}}{% if e['description'] and e['description']|length > 60 %}…{% endif %}</div>
+        </td>
+        <td class="px-5 py-4 text-xs" style="color:#3D3028;">{{e['event_date'] or '—'}}</td>
+        <td class="px-5 py-4 text-xs" style="color:#3D3028;">{{e['location'] or '—'}}</td>
+        <td class="px-5 py-4 text-xs capitalize" style="color:#3D3028;">{{e['category']}}</td>
+        <td class="px-5 py-4">
+          {% if e['is_featured'] %}
+          <span class="text-xs px-2 py-1 rounded-sm" style="background:#FDF0E8;color:#B8400A;">Featured</span>
+          {% else %}
+          <span class="text-xs" style="color:#7A6A5A;">—</span>
+          {% endif %}
+        </td>
+        <td class="px-5 py-4">
+          {% if e['form_url'] %}
+          <a href="{{e['form_url']}}" target="_blank" class="text-xs" style="color:#E8560A;">🔗 View</a>
+          {% else %}
+          <span class="text-xs" style="color:#7A6A5A;">None</span>
+          {% endif %}
+        </td>
+        <td class="px-5 py-4">
+          {% if e['is_active'] %}
+          <form method="POST" style="display:inline;">
+            <input type="hidden" name="action" value="delete"/>
+            <input type="hidden" name="event_id" value="{{e['id']}}"/>
+            <button type="submit" class="text-xs px-3 py-1.5 rounded-sm border transition-colors"
+                    style="border-color:rgba(232,86,10,0.3);color:#B8400A;"
+                    onclick="return confirm('Remove this event from the website?')"
+                    onmouseover="this.style.background='#FDF0E8'" onmouseout="this.style.background='transparent'">
+              Remove
+            </button>
+          </form>
+          {% else %}
+          <span class="text-xs" style="color:#7A6A5A;">Removed</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+      {% if not events %}
+      <tr><td colspan="7" class="px-5 py-10 text-center text-sm font-light" style="color:#7A6A5A;">No events yet.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
